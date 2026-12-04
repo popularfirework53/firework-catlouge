@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Popular Fireworks — Light Up Every Celebration</title>
+<meta name="description" content="Quality crackers and fireworks for Diwali, weddings and every celebration.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#fbf6ec;--ink:#1c1530;--muted:#5d5575;--card:#ffffff;--line:#e6dcc8;
+  --night:#120b2b;--gold:#ffb627;--pink:#ff4f81;--teal:#27d3c3;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171033;--ink:#f6efe0;--muted:#b9b0d0;--card:#21184a;--line:#35295f}}
+:root[data-theme="dark"]{--bg:#171033;--ink:#f6efe0;--muted:#b9b0d0;--card:#21184a;--line:#35295f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Hind,system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;background:var(--night);color:#fff}
+nav b{font-family:"Baloo 2";font-size:20px;color:var(--gold)}
+nav div{display:flex;gap:16px;font-size:15px;overflow-x:auto}
+nav a{text-decoration:none;white-space:nowrap;opacity:.9}
+.hero{position:relative;background:var(--night);color:#fff;min-height:78vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:48px 20px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hero .in{position:relative;pointer-events:none;max-width:680px}
+.hero h1{font-size:clamp(40px,9vw,84px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:19px;color:#e7ddff;margin:16px 0 26px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;pointer-events:auto}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:500;text-decoration:none;background:var(--gold);color:#2a1a00}
+.btn.alt{background:transparent;color:#fff;border:2px solid #ffffff66}
+.tap{position:absolute;bottom:14px;left:0;right:0;font-size:14px;color:#b9a8ee}
+section{max-width:1040px;margin:0 auto;padding:64px 20px}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .e{font-size:34px}
+.card h3{font-size:22px;margin:6px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.band{background:var(--night);color:#fff;max-width:none}
+.band .wrap{max-width:1040px;margin:0 auto}
+.band .sub{color:#c9bdf0}
+.band .card{background:#1f1646;border-color:#3a2d6d}
+.band .card p{color:#cfc4f0}
+.safe{columns:2 300px;gap:32px;padding:0;list-style:none}
+.safe li{break-inside:avoid;padding:10px 0 10px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.safe li::before{content:"✓";position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#06302c;display:grid;place-items:center;font-size:14px;font-weight:700}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+footer{text-align:center;padding:28px 20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <b>🎆 Popular Fireworks</b>
+  <div><a href="#products">Products</a><a href="#why">Why Us</a><a href="#safety">Safety</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="in">
+    <h1>Light Up Every <span>Celebration</span></h1>
+    <p>Quality crackers and fireworks for Diwali, weddings and every festive occasion. Vivid colours, impressive effects and safe enjoyment for the whole family.</p>
+    <div class="btns"><a class="btn" href="https://claude.ai/artifact/9LmGpfPb16ofGj1VZuuMme" target="_blank" rel="noopener">View Catalogue</a><a class="btn alt" href="#contact">Contact Us</a></div>
+  </div>
+  <div class="tap">Tap the sky to launch a firework 🎇</div>
+</header>
+
+<section id="products">
+  <h2>Our Range</h2>
+  <p class="sub">From classic sparklers to grand sky displays, we have something for every occasion.</p>
+  <div class="grid">
+    <div class="card"><div class="e">🎇</div><h3>Sparklers</h3><p>Available in all sizes: classic, coloured and extra-long.</p></div>
+    <div class="card"><div class="e">🌋</div><h3>Flower Pots</h3><p>Fountains of bright golden and silver sparks.</p></div>
+    <div class="card"><div class="e">🌀</div><h3>Ground Chakkars</h3><p>Spinning wheels with vivid colour trails, ideal for courtyards.</p></div>
+    <div class="card"><div class="e">🚀</div><h3>Rockets</h3><p>High-flying rockets that burst into colourful crackles.</p></div>
+    <div class="card"><div class="e">🎆</div><h3>Sky Shots</h3><p>Multi-shot aerial displays for weddings and large events.</p></div>
+    <div class="card"><div class="e">🎁</div><h3>Gift Boxes</h3><p>Ready-made combo packs, ideal for gifting to family, friends and clients.</p></div>
+  </div>
+  <div class="card" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+    <div><h3>Full catalogue with photos, videos and rates</h3><p>Tap any product to view its photo and video.</p></div>
+    <a class="btn" href="https://claude.ai/artifact/9LmGpfPb16ofGj1VZuuMme" target="_blank" rel="noopener">Open Catalogue</a>
+  </div>
+</section>
+
+<section class="band" id="why"><div class="wrap">
+  <h2>Why Popular Fireworks?</h2>
+  <p class="sub">A trusted choice for celebrations of every size.</p>
+  <div class="grid">
+    <div class="card"><h3>Superior Quality</h3><p>Carefully selected products that burn bright and clean.</p></div>
+    <div class="card"><h3>Competitive Pricing</h3><p>Fair rates for both retail and wholesale orders.</p></div>
+    <div class="card"><h3>Wide Variety</h3><p>Hundreds of items, from children's favourites to grand displays.</p></div>
+    <div class="card"><h3>Safe and Licensed</h3><p>Sourced from licensed manufacturers and packed with care.</p></div>
+  </div>
+</div></section>
+
+<section id="safety">
+  <h2>Celebrate Safely</h2>
+  <p class="sub">A few simple precautions keep the celebration enjoyable for everyone.</p>
+  <ul class="safe">
+    <li>Always light fireworks in open spaces.</li>
+    <li>Keep a bucket of water or sand nearby.</li>
+    <li>Children should use fireworks only under adult supervision.</li>
+    <li>Wear cotton clothing, not loose synthetic fabrics.</li>
+    <li>Never relight a firework that has failed to ignite.</li>
+    <li>Light with a long incense stick, keeping your arm extended.</li>
+  </ul>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <h2>Plan Your Celebration</h2>
+  <p class="sub">Visit our store or get in touch for bulk orders, wedding packages and festival combos.</p>
+  <div class="grid" style="margin-bottom:8px">
+    <div class="card"><div class="e">📍</div><h3>Visit Our Store</h3><p>Near Pt. Ravishankar Shukla University, beside Harshit Corporate, Amanaka, Raipur, Chhattisgarh</p></div>
+    <div class="card"><div class="e">🕥</div><h3>Store Hours</h3><p>Open daily, 10:30 AM to 8:00 PM</p></div>
+  </div>
+  <div class="contact">
+    <a class="btn" href="tel:+919302624707">📞 Call Us</a>
+    <a class="btn alt" style="color:var(--ink);border-color:var(--line)" href="https://wa.me/919302624707">Message on WhatsApp</a>
+  </div>
+</section>
+
+<footer>© Popular Fireworks · Please celebrate responsibly 🎆</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('sky'),x=c.getContext('2d'),P=[],W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cols=['#ffb627','#ff4f81','#27d3c3','#9d7bff','#ffffff'];
+  function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function burst(px,py){
+    var col=cols[Math.floor(Math.random()*cols.length)];
+    for(var i=0;i<46;i++){var a=Math.PI*2*i/46,s=1.5+Math.random()*3;
+      P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:col})}
+  }
+  function tick(){
+    x.fillStyle='rgba(18,11,43,.22)';x.fillRect(0,0,W,H);
+    for(var i=P.length-1;i>=0;i--){var p=P[i];
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l-=.014;
+      if(p.l<=0){P.splice(i,1);continue}
+      x.globalAlpha=p.l;x.fillStyle=p.c;x.fillRect(p.x,p.y,2.4,2.4)}
+    x.globalAlpha=1;requestAnimationFrame(tick)
+  }
+  size();window.addEventListener('resize',size);
+  x.fillStyle='#120b2b';x.fillRect(0,0,W,H);
+  document.querySelector('.hero').addEventListener('pointerdown',function(e){
+    if(e.target.closest('a'))return;var r=c.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top)});
+  if(!still){setTimeout(function(){burst(W*.3,H*.35)},500);setTimeout(function(){burst(W*.72,H*.3)},1100);
+    setInterval(function(){if(!document.hidden&&P.length<400)burst(W*(.1+Math.random()*.8),H*(.12+Math.random()*.5))},900)}
+  tick();
+})();
+</script>
+</body>
+</html>
