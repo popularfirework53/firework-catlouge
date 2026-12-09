@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Popular Fireworks – Admin</title>
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--tx:#241a12;--mut:#7b6a5a;--ac:#d9480f;--gd:#f2b01e;--bd:#ead9c2;--hd:#1a0d08;--ok:#1faa59;--bad:#d6336c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#150f0b;--card:#211812;--tx:#f5eadc;--mut:#b29c86;--bd:#3a2c20;--hd:#0b0605}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.w{max-width:900px;margin:0 auto;padding:0 14px}
+header{background:var(--hd);color:#fff;padding:14px 0}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:18px}header h1 b{color:var(--gd)}
+.lnk{color:#fff;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-top:16px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:12px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=search],select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font-size:16px;min-height:44px}
+.btn{border:0;background:var(--ac);color:#fff;font-weight:700;border-radius:10px;padding:11px 16px;cursor:pointer;min-height:44px}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.ok{background:var(--ok)}.btn.d{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fix{flex:none}
+.err{color:var(--bad);font-size:13.5px;margin-top:10px;white-space:pre-wrap}
+.mut{color:var(--mut);font-size:13px}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:700}
+details ol{padding-left:20px;margin:8px 0}details li{margin:4px 0}
+code{background:var(--bd);border-radius:5px;padding:1px 5px;font-size:13px}
+.tools{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--bd)}
+.tools .row{margin-top:8px}
+.cat-h{margin:20px 0 6px;font-size:15px;font-weight:800;display:flex;justify-content:space-between}
+.it{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;margin-bottom:8px}
+.it.off{opacity:.55}
+.th{flex:none;width:58px;height:58px;border-radius:10px;background:linear-gradient(135deg,#ff922b,#c2410c 60%,#4a1604);display:grid;place-items:center;font-size:24px;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.it .in{flex:1;min-width:0;cursor:pointer}
+.it .nm{font-weight:700;line-height:1.25}
+.it .pr{color:var(--ac);font-weight:800}.it .pr small{color:var(--mut);font-weight:500}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:var(--bd);border-radius:99px;padding:1px 7px;margin-left:4px;color:var(--mut)}
+.mv{flex:none;display:flex;flex-direction:column;gap:4px}
+.mv button{width:36px;height:26px;border:1px solid var(--bd);background:var(--card);border-radius:8px;cursor:pointer;line-height:1}
+.save{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.save .box{max-width:900px;margin:0 auto;display:flex;gap:8px;align-items:center;background:var(--hd);color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px #0005}
+.save .box span{flex:1;font-weight:700;font-size:14px}
+.ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex}
+.sh{background:var(--bg);width:100%;max-width:560px;max-height:94dvh;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@supports (height:1dvh){.sh{max-height:94dvh}}
+@media(min-width:700px){.ov{align-items:center}.sh{border-radius:20px}}
+.sh h2{margin:0 0 6px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.x{border:0;background:var(--card);border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.media{display:flex;gap:12px;margin-top:6px}
+.media>div{flex:1;min-width:0}
+.pv{aspect-ratio:1/1;border-radius:12px;background:linear-gradient(135deg,#ff922b,#c2410c 60%,#4a1604);display:grid;place-items:center;font-size:40px;overflow:hidden;margin-bottom:6px}
+.pv img,.pv video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.media .btn{width:100%;padding:9px 6px;font-size:13.5px;margin-top:4px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}.chk input{width:22px;height:22px}
+.cr{display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.cr b{flex:1}.cr button{min-width:38px;min-height:38px;border:1px solid var(--bd);background:var(--card);border-radius:8px;cursor:pointer}
+.log{font-size:13px;color:var(--mut);max-height:30vh;overflow:auto;white-space:pre-wrap;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:80;background:#222;color:#fff;border-radius:99px;padding:10px 18px;font-weight:600;font-size:14px;max-width:90vw;text-align:center}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>🎆 Popular <b>Fireworks</b> · Admin</h1><div class="row fix" style="gap:6px"><a class="lnk" href="order.html" target="_blank" rel="noopener">Customer page</a><button class="lnk" id="logout" hidden>Logout</button></div></div></header>
+
+<!-- LOGIN -->
+<main class="w" id="login">
+  <div class="card">
+    <h2 style="margin:0 0 4px">Admin login</h2>
+    <div class="mut">Sirf aapke liye. Token ke bina koi kuch badal nahi sakta.</div>
+    <label for="tok">GitHub token</label>
+    <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+    <details id="adv"><summary>Repository (badalna ho to)</summary>
+      <label for="repo">owner/repository</label>
+      <input id="repo" type="text" autocapitalize="off" spellcheck="false" value="popularfirework53/firework-catlouge">
+    </details>
+    <label class="chk" style="font-weight:500"><input type="checkbox" id="rem" checked> Is device par yaad rakhein</label>
+    <div class="err" id="lerr"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="go">Login</button></div>
+    <details>
+      <summary>Token kaise banayein (ek baar ka kaam)</summary>
+      <ol>
+        <li>github.com par apne account se login karein.</li>
+        <li>Upar right me photo → <b>Settings</b> → neeche <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Token name: <code>catalogue-admin</code>. Expiration: sabse lamba (1 year).</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b> → <code>firework-catlouge</code> chunein.</li>
+        <li><b>Permissions → Repository permissions → Contents</b> ko <b>Read and write</b> karein.</li>
+        <li><b>Generate token</b> dabayein, token copy karke yahan paste karein. Ye token password jaisa hai, kisi ko na dein.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+
+<!-- APP -->
+<main class="w" id="app" hidden>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Item search…" autocomplete="off">
+    <div class="row">
+      <select id="fc" aria-label="Category filter"></select>
+      <button class="btn fix" id="addIt">＋ Naya item</button>
+      <button class="btn g fix" id="cats">Categories</button>
+    </div>
+  </div>
+  <div id="list"></div>
+  <div class="mut" id="cnt" style="text-align:center;margin:14px 0"></div>
+</main>
+
+<div class="save" id="savebar" hidden><div class="box"><span id="sv">Badlaav pending</span><button class="btn g" id="disc">Discard</button><button class="btn ok" id="saveBtn">Save to Website</button></div></div>
+
+<!-- ITEM SHEET -->
+<div class="ov" id="eov"><div class="sh">
+  <h2><span id="et">Item</span><button class="x" data-close>✕</button></h2>
+  <div class="media">
+    <div><div class="pv" id="pvi">🎆</div><button class="btn g" id="bImg">📷 Photo badlo</button><button class="btn g" id="rImg">Photo hatao</button></div>
+    <div><div class="pv" id="pvv">🎬</div><button class="btn g" id="bVid">🎬 Video badlo</button><button class="btn g" id="rVid">Video hatao</button></div>
+  </div>
+  <div class="mut" id="mnote" style="margin-top:6px"></div>
+  <label for="fn">Naam</label><input id="fn" type="text" autocomplete="off">
+  <label for="fcat">Category</label><select id="fcat"></select>
+  <div class="row"><div><label for="fp">Rate (₹)</label><input id="fp" type="number" inputmode="numeric" min="0" step="1"></div>
+  <div><label for="fu">Unit</label><input id="fu" type="text" list="units" autocomplete="off"><datalist id="units"><option value="per PC"><option value="per pc"><option value="per box"><option value="per piece"><option value="per 2 PC"><option value="per 6 PC"><option value="2 PC SET"><option value="3 PC SET"></datalist></div></div>
+  <label class="chk"><input type="checkbox" id="fshow"> Customers ko dikhana hai</label>
+  <div class="err" id="eerr"></div>
+  <div class="row" style="margin-top:16px"><button class="btn g" data-close>Cancel</button><button class="btn" id="eok">OK</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn d" id="edel">🗑 Item delete karein</button></div>
+</div></div>
+<input type="file" id="fImg" accept="image/*" hidden>
+<input type="file" id="fVid" accept="video/mp4,video/quicktime,video/*" hidden>
+
+<!-- CATEGORIES SHEET -->
+<div class="ov" id="cov"><div class="sh">
+  <h2><span>Categories</span><button class="x" data-close>✕</button></h2>
+  <div class="mut">Customer page par isi order me dikhengi.</div>
+  <div id="clist"></div>
+  <div class="row" style="margin-top:12px"><input id="newcat" type="text" placeholder="Nayi category ka naam" autocomplete="off"><button class="btn fix" id="addcat">Add</button></div>
+</div></div>
+
+<!-- SAVE PROGRESS -->
+<div class="ov" id="pov"><div class="sh" style="max-width:420px;border-radius:20px">
+  <h2><span id="pt"><span class="spin"></span>Save ho raha hai…</span></h2>
+  <div class="log" id="plog"></div>
+  <div class="err" id="perr"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="pclose" hidden>OK</button></div>
+</div></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"₹"+Number(n).toLocaleString("en-IN");
+const store=()=>{try{return localStorage}catch(e){return {getItem(){return null},setItem(){},removeItem(){}}}};
+const LS=store();
+let S={token:"",owner:"",name:"",branch:"main",data:null,baseJson:"",sha:""};
+const pending=new Map();      // path -> {blob}
+const previews=new Map();     // path -> object URL (for files not yet on the site)
+const toDelete=new Set();     // saved media paths to remove on next save
+let draft=null,editIdx=-1,saving=false;
+
+/* ---------- GitHub API ---------- */
+async function gh(method,path,body){
+  const r=await fetch("https://api.github.com"+path,{method,cache:"no-store",headers:Object.assign({Authorization:"Bearer "+S.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body?{"Content-Type":"application/json"}:{}),body:body?JSON.stringify(body):undefined});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error(nice(r.status,j&&j.message));e.status=r.status;throw e}
+  return j;
+}
+function nice(st,m){
+  if(st===401)return "Token galat hai ya expire ho gaya. Naya token banakar dobara login karein.";
+  if(st===403)return "Permission nahi mili ("+(m||"403")+"). Token me Contents: Read and write hona chahiye.";
+  if(st===404)return "Repository ya file nahi mili. Repo naam check karein aur token ko is repo ka access dein.";
+  if(st===422)return "GitHub ne request reject ki: "+(m||"");
+  return m||("Error "+st);
+}
+const R=()=>`/repos/${S.owner}/${S.name}`;
+const b64ToText=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+function textToB64(t){const u=new TextEncoder().encode(t);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+const blobToB64=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(",")[1]);f.onerror=()=>rej(new Error("File read nahi hui"));f.readAsDataURL(b)});
+
+/* ---------- login ---------- */
+function init(){
+  const t=LS.getItem("pf_admin_token")||sessionStorage.getItem("pf_admin_token")||"";
+  const r=LS.getItem("pf_admin_repo");if(r)$("#repo").value=r;
+  if(t){$("#tok").value=t;doLogin()}
+}
+async function doLogin(){
+  const tok=$("#tok").value.trim(),repo=$("#repo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,"");
+  $("#lerr").textContent="";
+  if(!tok){$("#lerr").textContent="Token paste karein.";return}
+  const m=repo.match(/^([\w.-]+)\/([\w.-]+)$/);if(!m){$("#lerr").textContent="Repository aise likhein: owner/repository";return}
+  S.token=tok;S.owner=m[1];S.name=m[2];
+  $("#go").disabled=true;$("#go").textContent="Check ho raha hai…";
+  try{
+    const r=await gh("GET",R());
+    if(r.permissions&&r.permissions.push===false)throw new Error("Is token ko write permission nahi hai. Contents: Read and write dein.");
+    S.branch=r.default_branch||"main";
+    await loadData();
+    try{(($("#rem").checked)?LS:sessionStorage).setItem("pf_admin_token",tok);if(!$("#rem").checked)LS.removeItem("pf_admin_token");LS.setItem("pf_admin_repo",repo)}catch(e){}
+    $("#login").hidden=true;$("#app").hidden=false;$("#logout").hidden=false;
+    renderAll();
+  }catch(e){
+    $("#lerr").textContent=e.message;
+    try{LS.removeItem("pf_admin_token");sessionStorage.removeItem("pf_admin_token")}catch(x){}
+  }finally{$("#go").disabled=false;$("#go").textContent="Login"}
+}
+async function loadData(){
+  const f=await gh("GET",`${R()}/contents/catalogue.json?ref=${encodeURIComponent(S.branch)}`);
+  if(!f.content)throw new Error("catalogue.json padhi nahi ja saki.");
+  S.sha=f.sha;S.data=JSON.parse(b64ToText(f.content));
+  if(!Array.isArray(S.data.items))S.data.items=[];if(!Array.isArray(S.data.categories))S.data.categories=[];
+  S.data.items.forEach(i=>{if(!S.data.categories.includes(i.cat))S.data.categories.push(i.cat)});
+  S.baseJson=JSON.stringify(S.data);
+}
+$("#go").onclick=doLogin;
+$("#tok").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
+$("#logout").onclick=()=>{if(dirty()&&!confirm("Unsaved badlaav hain. Phir bhi logout?"))return;try{LS.removeItem("pf_admin_token");sessionStorage.removeItem("pf_admin_token")}catch(e){}location.reload()};
+
+/* ---------- helpers ---------- */
+const dirty=()=>!!S.data&&(JSON.stringify(S.data)!==S.baseJson||pending.size>0||toDelete.size>0);
+const src=p=>p?(previews.get(p)||p):"";
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function retire(p){if(!p)return;if(pending.has(p)){pending.delete(p);const u=previews.get(p);if(u){URL.revokeObjectURL(u);previews.delete(p)}}else toDelete.add(p)}
+function nextId(){let n=0;S.data.items.forEach(i=>{const m=/^p(\d+)$/.exec(i.id);if(m)n=Math.max(n,+m[1])});return "p"+String(n+1).padStart(3,"0")}
+const stamp=()=>Date.now().toString(36);
+
+/* ---------- list ---------- */
+function renderAll(){fillFilter();renderList();updateBar()}
+function fillFilter(){const v=$("#fc").value||"All";$("#fc").innerHTML=["All",...S.data.categories].map(c=>`<option value="${esc(c)}">${c==="All"?"Sab categories":esc(c)}</option>`).join("");$("#fc").value=S.data.categories.includes(v)||v==="All"?v:"All"}
+function renderList(){
+  const t=$("#q").value.trim().toLowerCase(),fc=$("#fc").value;let shown=0,html="";
+  for(const c of S.data.categories){
+    if(fc!=="All"&&fc!==c)continue;
+    const rows=S.data.items.map((i,k)=>[i,k]).filter(([i])=>i.cat===c&&(!t||(i.name+" "+i.cat).toLowerCase().includes(t)));
+    if(!rows.length)continue;
+    html+=`<div class="cat-h"><span>${esc(c)}</span><span class="mut">${rows.length}</span></div>`;
+    for(const [i,k] of rows){shown++;
+      html+=`<div class="it${i.hidden?" off":""}" data-k="${k}"><div class="th">${i.img?`<img loading="lazy" alt="" src="${esc(src(i.img))}">`:"🎆"}</div>
+      <div class="in" data-edit="${k}"><div class="nm">${esc(i.name)}${i.vid?'<span class="tag">Video</span>':""}${i.hidden?'<span class="tag">Hidden</span>':""}</div><div class="pr">${fmt(i.price)} <small>${esc(i.unit)}</small></div></div>
+      <div class="mv"><button data-mv="-1" aria-label="Upar">▲</button><button data-mv="1" aria-label="Neeche">▼</button></div></div>`}
+  }
+  $("#list").innerHTML=html||'<div class="card mut" style="text-align:center">Koi item nahi mila.</div>';
+  $("#cnt").textContent=`${S.data.items.length} items · ${S.data.items.filter(i=>!i.hidden).length} customers ko dikh rahe hain`;
+}
+$("#q").addEventListener("input",renderList);$("#fc").addEventListener("change",renderList);
+$("#list").addEventListener("click",e=>{
+  const ed=e.target.closest("[data-edit]");if(ed){openEdit(+ed.dataset.edit);return}
+  const mv=e.target.closest("[data-mv]");if(mv){const k=+mv.closest("[data-k]").dataset.k,d=+mv.dataset.mv,a=S.data.items,c=a[k].cat;let j=k+d;while(j>=0&&j<a.length&&a[j].cat!==c)j+=d;if(j<0||j>=a.length)return;[a[k],a[j]]=[a[j],a[k]];renderAll()}
+});
+function updateBar(){const d=dirty();$("#savebar").hidden=!d;if(d)$("#sv").textContent="Badlaav pending hain"}
+
+/* ---------- edit sheet ---------- */
+function fillCats(sel){$("#fcat").innerHTML=S.data.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")+'<option value="__new">＋ Nayi category…</option>';$("#fcat").value=sel}
+function openEdit(k){
+  editIdx=k;const it=k<0?{id:nextId(),name:"",cat:(($("#fc").value&&$("#fc").value!=="All")?$("#fc").value:S.data.categories[0]||""),price:"",unit:"per PC",img:"",vid:"",hidden:false}:S.data.items[k];
+  draft=Object.assign({},it,{_img:null,_vid:null,_rmImg:false,_rmVid:false});
+  $("#et").textContent=k<0?"Naya item":"Item badlein";$("#edel").hidden=k<0;$("#eerr").textContent="";$("#mnote").textContent="";
+  $("#fn").value=draft.name;fillCats(draft.cat);$("#fp").value=draft.price;$("#fu").value=draft.unit;$("#fshow").checked=!draft.hidden;
+  drawMedia();$("#eov").classList.add("on");document.body.style.overflow="hidden";
+}
+function drawMedia(){
+  const im=draft._img?draft._img.url:(draft._rmImg?"":src(draft.img)),vd=draft._vid?draft._vid.url:(draft._rmVid?"":src(draft.vid));
+  $("#pvi").innerHTML=im?`<img alt="" src="${esc(im)}">`:"🎆";
+  $("#pvv").innerHTML=vd?`<video muted playsinline controls preload="metadata" src="${esc(vd)}"></video>`:"🎬";
+  $("#rImg").hidden=!im;$("#rVid").hidden=!vd;
+}
+function closeSheets(){document.querySelectorAll(".ov").forEach(o=>{if(o.id!=="pov")o.classList.remove("on")});document.body.style.overflow="";
+  if(draft){if(draft._img)URL.revokeObjectURL(draft._img.url);if(draft._vid)URL.revokeObjectURL(draft._vid.url);draft=null}}
+document.addEventListener("click",e=>{if(e.target.hasAttribute("data-close")||(e.target.classList.contains("ov")&&e.target.id!=="pov"))closeSheets()});
+$("#fcat").addEventListener("change",()=>{if($("#fcat").value==="__new"){const n=(prompt("Nayi category ka naam:")||"").trim().toUpperCase();if(n){if(!S.data.categories.includes(n))S.data.categories.push(n);fillCats(n)}else fillCats(draft.cat)}else draft.cat=$("#fcat").value});
+$("#bImg").onclick=()=>{$("#fImg").value="";$("#fImg").click()};
+$("#bVid").onclick=()=>{$("#fVid").value="";$("#fVid").click()};
+$("#rImg").onclick=()=>{if(draft._img){URL.revokeObjectURL(draft._img.url);draft._img=null}draft._rmImg=true;drawMedia()};
+$("#rVid").onclick=()=>{if(draft._vid){URL.revokeObjectURL(draft._vid.url);draft._vid=null}draft._rmVid=true;drawMedia()};
+async function toJpeg(file,max=1000){
+  let bmp;try{bmp=await createImageBitmap(file)}catch(e){bmp=await new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{res(i)};i.onerror=()=>rej(new Error("Ye photo khul nahi payi"));i.src=u})}
+  const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight,s=Math.min(1,max/Math.max(w,h));
+  const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+  return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("Photo convert nahi hui")),"image/jpeg",0.82));
+}
+$("#fImg").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("#mnote").textContent="Photo taiyaar ho rahi hai…";
+  try{const b=await toJpeg(f);if(draft._img)URL.revokeObjectURL(draft._img.url);draft._img={blob:b,url:URL.createObjectURL(b)};draft._rmImg=false;$("#mnote").textContent=`Nayi photo: ${(b.size/1024).toFixed(0)} KB`;drawMedia()}
+  catch(err){$("#mnote").textContent="";$("#eerr").textContent=err.message}});
+$("#fVid").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const mb=f.size/1048576;
+  if(mb>60){$("#eerr").textContent=`Video ${mb.toFixed(0)} MB hai, 60 MB se chhota rakhein (customers ke liye bhi tez chalega).`;return}
+  $("#eerr").textContent="";if(draft._vid)URL.revokeObjectURL(draft._vid.url);draft._vid={blob:f,url:URL.createObjectURL(f)};draft._rmVid=false;
+  $("#mnote").textContent=`Nayi video: ${mb.toFixed(1)} MB`+(mb>15?" (badi hai, customers ko load hone me time lagega)":"");drawMedia()});
+$("#eok").onclick=()=>{
+  const name=$("#fn").value.trim(),price=Math.round(Number($("#fp").value)),unit=$("#fu").value.trim(),cat=$("#fcat").value;
+  if(!name){$("#eerr").textContent="Naam likhein.";return}
+  if(!(price>=0)||$("#fp").value===""){$("#eerr").textContent="Rate sahi likhein.";return}
+  if(!cat||cat==="__new"){$("#eerr").textContent="Category chunein.";return}
+  const it=editIdx<0?{id:draft.id,img:"",vid:""}:S.data.items[editIdx];
+  it.name=name;it.cat=cat;it.price=price;it.unit=unit||"per PC";it.hidden=!$("#fshow").checked;
+  if(draft._img){const p=`media/img/${it.id}-${stamp()}.jpg`;retire(it.img);pending.set(p,{blob:draft._img.blob});previews.set(p,draft._img.url);draft._img=null;it.img=p}
+  else if(draft._rmImg){retire(it.img);it.img=""}
+  if(draft._vid){const ext=/\.webm$/i.test(draft._vid.blob.name||"")?"webm":"mp4";const p=`media/vid/${it.id}-${stamp()}.${ext}`;retire(it.vid);pending.set(p,{blob:draft._vid.blob});previews.set(p,draft._vid.url);draft._vid=null;it.vid=p}
+  else if(draft._rmVid){retire(it.vid);it.vid=""}
+  if(editIdx<0){
+    // place new item at the end of its category
+    let at=-1;S.data.items.forEach((x,k)=>{if(x.cat===cat)at=k});S.data.items.splice(at<0?S.data.items.length:at+1,0,it);
+  }
+  if(!S.data.categories.includes(cat))S.data.categories.push(cat);
+  closeSheets();renderAll();toast("Item update ho gaya (abhi Save to Website dabana hai)");
+};
+$("#edel").onclick=()=>{const it=S.data.items[editIdx];if(!it||!confirm(`"${it.name}" hamesha ke liye delete karein?`))return;retire(it.img);retire(it.vid);S.data.items.splice(editIdx,1);closeSheets();renderAll()};
+$("#addIt").onclick=()=>{if(!S.data.categories.length){toast("Pehle ek category banayein");return}openEdit(-1)};
+
+/* ---------- categories ---------- */
+function drawCats(){
+  $("#clist").innerHTML=S.data.categories.map((c,k)=>{const n=S.data.items.filter(i=>i.cat===c).length;return `<div class="cr" data-c="${k}"><b>${esc(c)} <span class="mut">(${n})</span></b><button data-cm="-1">▲</button><button data-cm="1">▼</button><button data-cr>✎</button><button data-cd ${n?"disabled":""}>🗑</button></div>`}).join("");
+}
+$("#cats").onclick=()=>{drawCats();$("#cov").classList.add("on");document.body.style.overflow="hidden"};
+$("#clist").addEventListener("click",e=>{const row=e.target.closest("[data-c]");if(!row)return;const k=+row.dataset.c,a=S.data.categories;
+  if(e.target.dataset.cm){const j=k+ +e.target.dataset.cm;if(j<0||j>=a.length)return;[a[k],a[j]]=[a[j],a[k]]}
+  else if("cr" in e.target.dataset){const n=(prompt("Category ka naya naam:",a[k])||"").trim().toUpperCase();if(!n||n===a[k])return;if(a.includes(n)){toast("Ye category pehle se hai");return}S.data.items.forEach(i=>{if(i.cat===a[k])i.cat=n});a[k]=n}
+  else if("cd" in e.target.dataset){if(S.data.items.some(i=>i.cat===a[k]))return;if(!confirm(`"${a[k]}" category hatayein?`))return;a.splice(k,1)}
+  else return;
+  drawCats();renderAll()});
+$("#addcat").onclick=()=>{const n=$("#newcat").value.trim().toUpperCase();if(!n)return;if(!S.data.categories.includes(n))S.data.categories.push(n);$("#newcat").value="";drawCats();renderAll()};
+
+/* ---------- discard / save ---------- */
+$("#disc").onclick=async()=>{if(!confirm("Saare unsaved badlaav hata dein?"))return;
+  for(const p of [...pending.keys()])retire(p);toDelete.clear();
+  try{await loadData();renderAll();toast("Badlaav hata diye")}catch(e){toast(e.message)}};
+window.addEventListener("beforeunload",e=>{if(dirty()&&!saving){e.preventDefault();e.returnValue=""}});
+const plog=t=>{$("#plog").textContent+=t+"\n";$("#plog").scrollTop=1e9};
+$("#pclose").onclick=()=>{$("#pov").classList.remove("on");document.body.style.overflow=""};
+$("#saveBtn").onclick=async()=>{
+  if(saving||!dirty())return;saving=true;
+  $("#plog").textContent="";$("#perr").textContent="";$("#pclose").hidden=true;$("#pt").innerHTML='<span class="spin"></span>Save ho raha hai…';$("#pov").classList.add("on");document.body.style.overflow="hidden";
+  try{
+    plog("Latest version check…");
+    const ref=await gh("GET",`${R()}/git/ref/heads/${encodeURIComponent(S.branch)}`),head=ref.object.sha;
+    const commit=await gh("GET",`${R()}/git/commits/${head}`);
+    const tree=await gh("GET",`${R()}/git/trees/${commit.tree.sha}?recursive=1`);
+    const existing=new Map(tree.tree.map(t=>[t.path,t]));
+    const cj=existing.get("catalogue.json");
+    if(cj&&S.sha&&cj.sha!==S.sha&&!confirm("Kisi aur device/jagah se catalogue badla hua hai. Aapka version uski jagah save kar dein?"))throw new Error("Save cancel kiya gaya. Discard dabake latest version load karein.");
+    const entries=[];let n=0;
+    for(const [path,{blob}] of pending){plog(`Upload ${++n}/${pending.size}: ${path} (${(blob.size/1048576).toFixed(2)} MB)`);
+      const b=await gh("POST",`${R()}/git/blobs`,{content:await blobToB64(blob),encoding:"base64"});entries.push({path,mode:"100644",type:"blob",sha:b.sha})}
+    S.data.updated=new Date().toISOString();
+    plog("Catalogue save…");
+    const cb=await gh("POST",`${R()}/git/blobs`,{content:textToB64(JSON.stringify(S.data,null,1)),encoding:"base64"});
+    entries.push({path:"catalogue.json",mode:"100644",type:"blob",sha:cb.sha});
+    for(const p of toDelete)if(existing.has(p))entries.push({path:p,mode:"100644",type:"blob",sha:null});
+    const nt=await gh("POST",`${R()}/git/trees`,{base_tree:commit.tree.sha,tree:entries});
+    const nc=await gh("POST",`${R()}/git/commits`,{message:"Catalogue update (admin)",tree:nt.sha,parents:[head]});
+    await gh("PATCH",`${R()}/git/refs/heads/${encodeURIComponent(S.branch)}`,{sha:nc.sha});
+    S.sha=cb.sha;S.baseJson=JSON.stringify(S.data);pending.clear();toDelete.clear();
+    $("#pt").textContent="✅ Save ho gaya!";plog("\nWebsite par 1-2 minute me naya catalogue dikhega.");
+    renderAll();
+  }catch(e){
+    $("#pt").textContent="Save nahi hua";$("#perr").textContent=e.message+"\n\nAapke badlaav abhi bhi is page par hain. Dobara Save try kar sakte hain.";
+    S.data.updated=(JSON.parse(S.baseJson).updated)||null;
+  }finally{saving=false;$("#pclose").hidden=false}
+};
+
+init();
+</script>
+</body>
+</html>
